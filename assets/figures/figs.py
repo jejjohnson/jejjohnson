@@ -36,7 +36,7 @@ class S:
         s.add(f'<path d="{d}" fill="none" stroke="{color}" stroke-width="{sw}"{dd}{m}/>')
     def svg(s):
         cols = {c for c in "".join(s.p).split('url(#a')[1:] for c in [c[:6]]}
-        marks = "".join(f'<marker id="a{c}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 L2.2,5 z" fill="#{c}"/></marker>' for c in cols)
+        marks = "".join(f'<marker id="a{c}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 L2.2,5 z" fill="#{c}"/></marker>' for c in sorted(cols))
         return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {s.w} {s.h}" width="{s.w}" height="{s.h}" font-family="{FONT}" role="img" text-rendering="geometricPrecision" aria-label="{e(s.desc)}"><defs>{marks}<filter id="sh" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.07"/></filter></defs>'
                 f'<rect x="0.5" y="0.5" width="{s.w-1}" height="{s.h-1}" rx="16" fill="#ffffff" stroke="#e2e8f0"/>' + "".join(s.p) + "</svg>")
 
