@@ -80,7 +80,7 @@ bars = [(0, 0, 1, 0, ["Florida Tech", "B.S."], ("#0369a1", "#e0f2fe"), 0),
         (2, 0, 6, 0.67, ["Universitat de València", "PhD, ISP group", "", "+ FDL / Trillium", "2020–21"], ("#7e22ce", "#faf5ff"), 0),
         (6, 0.67, 8, 0.75, ["CNRS · IGE / MEOM", "Grenoble, postdoc", "Sep 2021 – Oct 2023"], ("#1d4ed8", "#eff6ff"), 0),
         (8, 0.75, 10, 0, ["CSIC · UCM · IGEO", "Oct 2023 – 2024"], ("#0f766e", "#f0fdfa"), 0),
-        (10, 0, 12, 0, ["UNEP IMEO", "remote", "since Jan 2025"], ("#be123c", "#fff1f2"), 0)]
+        (10, 0, 12, 0, ["UNEP IMEO MARS", "remote", "since Jan 2025"], ("#be123c", "#fff1f2"), 0)]
 for a, fa, b, fb, labs, hue, dash in bars:
     y0, y1 = Y(a, fa) + 3, Y(b, fb) - 3
     f.rect(X_WHERE, round(y0, 1), 196, round(y1 - y0, 1), hue, rx=8, sw=1.3)
