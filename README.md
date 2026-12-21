@@ -1,170 +1,134 @@
-<h2 align="center">J. Emmanuel Johnson</h2>
-<p align="center">
-Research scientist and scientific software engineer · differentiable Earth observation in JAX<br>
-UNEP IMEO · Methane Alert and Response System (MARS) · Valencia, Spain
-</p>
+<h1 align="center">J. Emmanuel Johnson</h1>
+<p align="center">Research scientist and scientific software engineer · differentiable Earth observation in JAX<br>UNEP IMEO · Methane Alert and Response System (MARS)</p>
+<p align="center"><a href="https://jejjohnson.github.io/geostack/system-map"><b>System map</b></a> · <a href="https://jejjohnson.github.io/geoknowledge/">Knowledge base</a> · <a href="https://jejjohnson.github.io/geoknowledge/lexicon.html">Lexicon</a> · <a href="https://jejjohnson.github.io/geostack/"><b>GeoStack docs</b></a> · <a href="https://jejjohnson.github.io/research_notebook/">Research notebook</a> · <a href="https://linkedin.com/in/jejjohnson">LinkedIn</a> · <a href="https://twitter.com/jejjohnson">X / Twitter</a></p>
+<hr>
 
-<p align="center">
-<a href="https://jejjohnson.github.io/geostack/"><b>GeoStack docs</b></a> ·
-<a href="https://jejjohnson.github.io/research_notebook/">Research notebook</a> ·
-<a href="https://linkedin.com/in/jejjohnson">LinkedIn</a> ·
-<a href="https://twitter.com/jejjohnson">X / Twitter</a>
-</p>
+<p>I build the systems that turn satellite and in-situ observations into numbers someone can act on, each with an honest error bar.
+A method is written down once, coded once, tested on a world where the truth is known, and only then trusted with real data.
+Three open repositories hold the pieces: <b>GeoKnowledge</b> for what a method is and why it works, <b>GeoStack</b> for the code, and <b>GeoBench</b> for the proof.</p>
 
----
+<p align="center"><img src="assets/loop.svg" width="100%" alt="The loop: GeoKnowledge says what a method is and why it works; GeoStack is the code; GeoBench runs the code against a known truth and only what passes is written back as evidence; failures come back as gaps for research. Five uses read the knowledge base, through the Lexicon."></p>
 
-I build the software that turns satellite and in-situ observations into numbers someone can act on, each with an honest error bar.
-The physics is differentiable, the inference is Bayesian, and every step is checked against a trusted oracle.
-All of it lives in one open-source JAX stack: **GeoStack**.
+<h2>One method's trip</h2>
+<p>The loop is real for methane. An emission-rate method starts as a knowledge-base entry, becomes a function in <a href="https://github.com/jejjohnson/plumax">plumax</a>, is scored on a simulated Permian plume of known rate, and the entry then cites that run. Sea surface height is halfway there.</p>
+<p align="center"><img src="assets/trip.svg" width="100%" alt="One method&#x27;s trip through the four repositories. Methane flux by integrated mass enhancement has made the whole trip; the Kalman update for sea surface height is halfway."></p>
 
-<p align="center">
-<img src="assets/hero.svg" width="100%" alt="From observations to decisions: sensors feed GeoStack, which feeds differentiable physics (GeoModels) and inference (GeoML) on top of GeoNumerics; outputs are decisions with uncertainty, and gradients flow back end to end. Methane and sea surface height are two case studies.">
-</p>
+<h2>The three repositories</h2>
 
-## The stack
+<h3><a href="https://github.com/jejjohnson/geoknowledge">GeoKnowledge</a>: what a method is, and why it works</h3>
+<p>Everything about the stack that is not library code. A knowledge base that takes a problem written as a sentence and says which methods answer it, why the others don't, and where in the libraries each one lives; plus six lenses for looking at a problem and eighteen courses for learning the tools.</p>
+<p align="center"><img src="assets/geoknowledge_grid.svg" width="100%" alt="GeoKnowledge: a knowledge base of geoscience computing written as four books (literature, grammar, dictionary, encyclopedia), checked by the geokb tool, with lenses, courses and applications around it."></p>
+<p>The whole knowledge base reads as one page, <a href="https://jejjohnson.github.io/geoknowledge/lexicon.html"><b>the Lexicon</b></a>: search a method and get what it does, what its name hides, its maths in one house notation, its code and the evidence on what it costs.</p>
+<p align="center"><a href="https://jejjohnson.github.io/geoknowledge/lexicon.html"><img src="assets/lexicon.jpg" width="100%" alt="The Lexicon's page for the Kalman update: what it does, what its name hides, the verb it carries out, the courses that teach it, its maths, and its neighbours and code in GeoStack."></a></p>
 
-Earth observation code usually means gluing together a reader, a regridder, a physics model, an inverse method and an ML model that were never designed to meet.
-GeoStack is the opposite: small libraries with one contract each, laid out along the data-maturity axis from raw instrument output (L0) to decisions (L5).
-The **science axis** says what each level means.
-The **compute** between two levels is where physics and inference live.
-The **engineering axis** underneath says how the data is stored, carried and composed at every level.
+<h3><a href="https://github.com/jejjohnson/geostack">GeoStack</a>: how it is done, in JAX</h3>
+<p>Small libraries with one contract each, in four layers where imports only point down. A method is written once, in the library that owns its concept, then wrapped so it composes with the others into a pipeline.</p>
+<p align="center"><img src="assets/stack_grid.svg" width="100%" alt="GeoStack&#x27;s libraries, about two dozen, in four layers. GeoModels on top, then GeoML, then GeoNumerics, with the GeoStack core for data and composition beside them; imports only point down."></p>
 
-<p align="center">
-<img src="assets/geostack_hero.svg" width="100%" alt="GeoStack along the data-maturity axis: the science axis from L0 unstructured observations to L5 derived products, with methane and sea-surface-height case studies running along it; the compute step between each pair of levels, all following the same oracle-first ladder on GeoNumerics; and the engineering axis of store, index, read, carry, patch, transform and compose, with the carrier switching from geoarray to xarray at L3.">
-</p>
+<h3><a href="https://github.com/jejjohnson/geobench">GeoBench</a>: does it actually work?</h3>
+<p>Worlds with a known truth, simulated instruments, the knowledge base's plan run on what they see, and a score against the truth, so a method's claimed error becomes a measured one. The results go back to GeoKnowledge as evidence.</p>
+<p align="center"><img src="assets/geobench_grid.svg" width="100%" alt="GeoBench: eleven scenarios with a known truth (methane, ocean, extremes), each with variants that should pass or fail, run on NumPy and GeoStack backends and scored against a tolerance; the results go back to GeoKnowledge as evidence."></p>
 
-<details>
-<summary><b>How the packages layer</b>: imports only point down, and CI proves the graph has no cycles</summary>
-<p align="center">
-<img src="https://raw.githubusercontent.com/jejjohnson/geostack/main/docs/images/overview/tier_stack.svg" width="100%" alt="GeoStack's four layers: GeoModels on top, GeoML below it, and GeoNumerics and GeoStack side by side at the base, all on JAX, Equinox, lineax, NumPyro and xarray.">
-</p>
+<h2>Spotlight: <a href="https://github.com/jejjohnson/geotoolz">GeoToolz</a></h2>
+<p><b>Find the data, read it, cut it to size, compute on it: one composable stack.</b> Earth-observation work is the same moves every time, and most codebases rebuild that loop per project. GeoToolz gives each move its own package (nine of them now, six on GeoArray and three on xarray) and one small seam between neighbours: a <code>GeoSlice</code> is the request every catalog answers, a <code>GeoArray</code> is the NumPy or JAX array every reader returns and every operator takes, with its CRS and transform kept through the whole pipeline, and because operators are plain <a href="https://github.com/jejjohnson/pipekit">pipekit</a> objects, <i>tile → predict → stitch</i> is one more pipeline.</p>
+<p>If you have used xarray, you know <b>split → apply → combine</b>. A geospatial pipeline is the same idea with more steps on either side.</p>
+<p align="center"><img src="assets/split_apply.svg" width="100%" alt="The GeoToolz pipeline stage by stage: search an archive, catalog it, save what you need, stream it lazily, split into overlapping patches, apply an operator per patch, combine with a window-weighted merge and write a COG or Zarr; commit and publish are proposed. Under it, the package that owns each stage, what flows between them, where storage sits, and the pipekit Sequential that the middle three form."></p>
+<p>It is also the engineering axis under the whole stack. The science axis says what each data level means, from raw instrument (L0) to derived products (L5); the compute between two levels is where the physics and inference live; and GeoToolz is how the data is stored, read, carried, patched, transformed and composed at every level.</p>
+<p align="center"><img src="assets/levels.svg" width="100%" alt="GeoStack along the data-maturity axis: the science axis from L0 raw instrument to L5 derived products, with methane and sea surface height running along it; the compute step between each pair of levels and the libraries that do it; and the engineering axis from compose to store, with GeoToolz on GeoArray for observations and its xarray lane for model states."></p>
+<details><summary><b>Built on</b>: the open-source projects GeoToolz stands on, and which of its packages uses each</summary>
+<p>GeoToolz is a thin layer of seams. The heavy lifting is these projects, and the design leans on several of them directly: <a href="https://github.com/spaceml-org/georeader">georeader</a> is the engine behind reprojection, mosaics and windowed reads; <a href="https://github.com/developmentseed/obstore">obstore</a> and <a href="https://github.com/developmentseed/async-geotiff">async-geotiff</a> make cloud reads fast; <a href="https://github.com/earth-mover/icechunk">Icechunk</a> holds versioned repositories that geocloud reads at a snapshot. Thank you to their authors.</p>
+<p><b>Storage and cloud</b></p><table><thead><tr><th>Project</th><th>What GeoToolz uses it for</th><th>In</th></tr></thead><tbody>
+<tr><td><a href="https://github.com/developmentseed/obstore">obstore</a></td><td>one client pool for every bucket</td><td>cloud</td></tr>
+<tr><td><a href="https://github.com/developmentseed/async-geotiff">async-geotiff</a></td><td>async windowed COG reads</td><td>cloud</td></tr>
+<tr><td><a href="https://github.com/earth-mover/icechunk">Icechunk</a></td><td>versioned Zarr repositories</td><td>cloud</td></tr>
+<tr><td><a href="https://github.com/zarr-developers/zarr-python">Zarr</a></td><td>chunked arrays for model states</td><td>cloud, catalog, patcher, ops</td></tr>
+<tr><td><a href="https://github.com/fsspec/filesystem_spec">fsspec</a></td><td>file systems for xarray and pyarrow</td><td>cloud</td></tr>
+<tr><td><a href="https://github.com/h5py/h5py">h5py</a></td><td>HDF5 reads</td><td>cloud</td></tr>
+<tr><td><a href="https://github.com/Unidata/netcdf4-python">netCDF4</a></td><td>NetCDF reads</td><td>cloud, xrops, xrproducts</td></tr>
+<tr><td><a href="https://github.com/h5netcdf/h5netcdf">h5netcdf</a></td><td>NetCDF through HDF5</td><td>catalog</td></tr>
+<tr><td><a href="https://github.com/fhs/pyhdf">pyhdf</a></td><td>HDF4 products</td><td>cloud</td></tr>
+<tr><td><a href="https://github.com/ecmwf/cfgrib">cfgrib</a></td><td>GRIB through xarray</td><td>xrproducts</td></tr>
+</tbody></table>
+<p><b>Rasters, geometry and projections</b></p><table><thead><tr><th>Project</th><th>What GeoToolz uses it for</th><th>In</th></tr></thead><tbody>
+<tr><td><a href="https://github.com/spaceml-org/georeader">georeader</a></td><td>the engine behind reprojection, mosaics and windowed reads</td><td>array, ops, patcher, catalog, cloud, products</td></tr>
+<tr><td><a href="https://github.com/rasterio/rasterio">rasterio</a></td><td>GDAL raster I/O</td><td>ops, patcher, catalog, cloud, products</td></tr>
+<tr><td><a href="https://github.com/corteva/rioxarray">rioxarray</a></td><td>rasterio on xarray</td><td>patcher, catalog, xrops</td></tr>
+<tr><td><a href="https://github.com/rasterio/affine">affine</a></td><td>the pixel-to-world transform</td><td>array, ops, products</td></tr>
+<tr><td><a href="https://github.com/pyproj4/pyproj">pyproj</a></td><td>CRSs and transformations</td><td>every package</td></tr>
+<tr><td><a href="https://github.com/shapely/shapely">Shapely</a></td><td>geometries</td><td>every package</td></tr>
+<tr><td><a href="https://github.com/geopandas/geopandas">GeoPandas</a></td><td>vector tables, GeoParquet</td><td>catalog, ops, patcher, products</td></tr>
+<tr><td><a href="https://github.com/xarray-contrib/xvec">xvec</a></td><td>vector data cubes</td><td>ops, patcher</td></tr>
+<tr><td><a href="https://github.com/regionmask/regionmask">regionmask</a></td><td>masks from regions</td><td>xrops</td></tr>
+<tr><td><a href="https://github.com/SciTools/cartopy">Cartopy</a></td><td>maps</td><td>xrops</td></tr>
+</tbody></table>
+<p><b>Catalogs and archives</b></p><table><thead><tr><th>Project</th><th>What GeoToolz uses it for</th><th>In</th></tr></thead><tbody>
+<tr><td><a href="https://github.com/stac-utils/pystac">pystac</a></td><td>STAC items</td><td>catalog</td></tr>
+<tr><td><a href="https://github.com/stac-utils/pystac-client">pystac-client</a></td><td>STAC search</td><td>catalog</td></tr>
+<tr><td><a href="https://github.com/microsoft/planetary-computer-sdk-for-python">Planetary Computer</a></td><td>signed STAC assets</td><td>catalog</td></tr>
+<tr><td><a href="https://github.com/nsidc/earthaccess">earthaccess</a></td><td>NASA Earthdata search and access</td><td>catalog</td></tr>
+<tr><td><a href="https://github.com/google/earthengine-api">Earth Engine</a></td><td>the GEE source</td><td>catalog</td></tr>
+<tr><td><a href="https://github.com/mercator-ocean/copernicus-marine-toolbox">Copernicus Marine</a></td><td>CMEMS products</td><td>xrproducts</td></tr>
+<tr><td><a href="https://github.com/ecmwf/cdsapi">CDS API</a></td><td>ERA5 and the Climate Data Store</td><td>xrproducts</td></tr>
+<tr><td><a href="https://github.com/duckdb/duckdb">DuckDB</a></td><td>lazy queries over the catalog</td><td>catalog</td></tr>
+<tr><td><a href="https://github.com/apache/arrow">PyArrow</a></td><td>GeoParquet tables</td><td>catalog, xrproducts</td></tr>
+</tbody></table>
+<p><b>Arrays and compute</b></p><table><thead><tr><th>Project</th><th>What GeoToolz uses it for</th><th>In</th></tr></thead><tbody>
+<tr><td><a href="https://github.com/numpy/numpy">NumPy</a></td><td>the base carrier</td><td>every package</td></tr>
+<tr><td><a href="https://github.com/jax-ml/jax">JAX</a></td><td>jit, grad and vmap on a GeoArray</td><td>array</td></tr>
+<tr><td><a href="https://github.com/pydata/xarray">xarray</a></td><td>the carrier for model states</td><td>the xarray lane, and most others</td></tr>
+<tr><td><a href="https://github.com/dask/dask">Dask</a></td><td>out-of-core fields</td><td>patcher, products, xrops</td></tr>
+<tr><td><a href="https://github.com/fferflo/einx">einx</a></td><td>named-axis operations</td><td>ops</td></tr>
+<tr><td><a href="https://github.com/patrick-kidger/jaxtyping">jaxtyping</a></td><td>shapes in the type hints</td><td>ops, xrops</td></tr>
+<tr><td><a href="https://github.com/google/grain">Grain</a></td><td>patch data loaders</td><td>patcher</td></tr>
+<tr><td><a href="https://github.com/scipy/scipy">SciPy</a></td><td>filters, interpolation</td><td>ops, patcher, xrops</td></tr>
+<tr><td><a href="https://github.com/scikit-image/scikit-image">scikit-image</a></td><td>image operators</td><td>ops, xrops</td></tr>
+<tr><td><a href="https://github.com/scikit-learn/scikit-learn">scikit-learn</a></td><td>learned operators</td><td>ops, xrops</td></tr>
+<tr><td><a href="https://github.com/PyWavelets/pywt">PyWavelets</a></td><td>wavelets</td><td>xrops</td></tr>
+<tr><td><a href="https://github.com/ml31415/numpy-groupies">numpy-groupies</a></td><td>grouped reductions</td><td>xrops</td></tr>
+<tr><td><a href="https://github.com/pandas-dev/pandas">pandas</a></td><td>times and tables</td><td>most packages</td></tr>
+<tr><td><a href="https://github.com/matplotlib/matplotlib">Matplotlib</a></td><td>quick looks</td><td>ops, xrops</td></tr>
+</tbody></table>
+<p><b>Plumbing</b></p><table><thead><tr><th>Project</th><th>What GeoToolz uses it for</th><th>In</th></tr></thead><tbody>
+<tr><td><a href="https://github.com/pydantic/pydantic">Pydantic</a></td><td>validated reader settings</td><td>products</td></tr>
+<tr><td><a href="https://github.com/encode/httpx">HTTPX</a></td><td>archive APIs</td><td>xrproducts</td></tr>
+<tr><td><a href="https://github.com/jd/tenacity">Tenacity</a></td><td>retries</td><td>catalog</td></tr>
+<tr><td><a href="https://github.com/BrianPugh/cyclopts">Cyclopts</a></td><td>the catalog command line</td><td>catalog</td></tr>
+<tr><td><a href="https://github.com/Delgan/loguru">Loguru</a></td><td>logging</td><td>catalog, xrproducts</td></tr>
+<tr><td><a href="https://github.com/mit-ll-responsible-ai/hydra-zen">hydra-zen</a></td><td>configs from operators</td><td>ops</td></tr>
+<tr><td><a href="https://github.com/joblib/joblib">joblib</a></td><td>parallel fits</td><td>ops</td></tr>
+</tbody></table>
+<p><sub>From the rest of the stack: <a href="https://github.com/jejjohnson/pipekit">pipekit</a> (operators, pipelines, training loops), <a href="https://github.com/jejjohnson/functax">functax</a> (interpolation), <a href="https://github.com/jejjohnson/geophysix">geophysix</a> (physical constants and the ellipsoid), <a href="https://github.com/jejjohnson/radiomax">radiomax</a> (radiometry), <a href="https://github.com/jejjohnson/gridax">gridax</a> and <a href="https://github.com/jejjohnson/diagnostix">diagnostix</a> (on the xarray lane).</sub></p></details>
+
+<h2>How it came together</h2>
+<p>None of this is a fresh start. It began with oceanography and mathematics, went through manifold learning on hyperspectral images, kernel methods, Gaussian processes and information theory for a PhD in Valencia, then ocean mapping and benchmarks in Grenoble, climate extremes at CSIC-UCM IGEO, and now methane. Each stage left papers and code behind, and 2026 is the year the code was rebuilt so the pieces fit.</p>
+<p align="center"><img src="assets/timeline.svg" width="100%" alt="A timeline from 2009 to 2026, year by year: where the work was done, every paper (lead author in bold, coloured by topic), the code written for it at the time, and the GeoStack packages that now handle that work."></p>
+<p><sub>Renamed on the way: finitevolX is now <a href="https://github.com/jejjohnson/gridax">gridax</a>, somax is <a href="https://github.com/jejjohnson/sesmax">sesmax</a>, xtremax lives in pyrox-xtreme, xrtoolz moved into <a href="https://github.com/jejjohnson/geotoolz">GeoToolz</a>, and optax_bayes is <code>argminax.blr</code>.</sub></p>
+
+<h2>Case studies</h2>
+<h3>Methane: from radiance to emission rate</h3>
+<p>Detecting and quantifying methane plumes from EMIT, Sentinel-2 and Landsat 8/9. A layered Beer–Lambert forward model in <a href="https://github.com/jejjohnson/radtrax">radtrax</a> gives the matched-filter target and every Jacobian by autodiff. <a href="https://github.com/jejjohnson/plumax">plumax</a> turns the column enhancement into an emission rate in kg/h.</p>
+<h3>Sea surface height: from altimetry tracks to gap-free maps</h3>
+<p>Mapping the ocean's mesoscale from sparse along-track altimetry. <b><a href="https://arxiv.org/abs/2309.15599">OceanBench: The Sea Surface Height Edition</a></b> (NeurIPS 2023, Datasets and Benchmarks) is the ancestor of GeoBench. The methods range from optimal interpolation and neural fields to quasi-geostrophic models in <a href="https://github.com/jejjohnson/sesmax">sesmax</a> inside 4D-Var.</p>
+
+<details><summary><b>The method</b>: every problem climbs the same six-step ladder, from a simple model to amortized inference</summary>
+<p>Step 2, a slow but trusted physics-based inversion, is the oracle every faster learned method must match before it ships. GeoBench is where that match is checked.</p>
 </details>
 
-| Layer | Library | What it does |
-| --- | --- | --- |
-| **GeoStack** | [geotoolz](https://github.com/jejjohnson/geotoolz) | Raster operators, STAC catalog and patching; `geoarray`, one geo-carrier for NumPy **and** JAX, with a differentiable affine transform |
-| | [xrtoolz](https://github.com/jejjohnson/xrtoolz) | The same operator model on xarray: indices, temporal statistics, CF output |
-| | [pipekit](https://github.com/jejjohnson/pipekit) | Composable `Operator` and pipeline protocols shared by every package |
-| **GeoNumerics** | [gaussx](https://github.com/jejjohnson/gaussx) | Structured linear algebra: Kalman filters, GP primitives, block operators on lineax |
-| | [finitevolX](https://github.com/jejjohnson/finitevolX) | Finite-volume operators on staggered grids |
-| | [spectraldiffx](https://github.com/jejjohnson/spectraldiffx) | Spectral derivatives and solvers |
-| **GeoML** | [vardax](https://github.com/jejjohnson/vardax) | Variational data assimilation: 3D-Var, 4D-Var, optimal estimation |
-| | [filterax](https://github.com/jejjohnson/filterax) | Ensemble and Kalman filtering |
-| | [pyrox](https://github.com/jejjohnson/pyrox) · [kernellib](https://github.com/jejjohnson/kernellib) | Gaussian processes and probabilistic NNs for NumPyro; kernels |
-| | [geonnax](https://github.com/jejjohnson/geonnax) | Neural fields and basis functions for geoscience |
-| | [gauss_flows](https://github.com/jejjohnson/gauss_flows) | Normalizing flows and SurVAE |
-| | [optax_bayes](https://github.com/jejjohnson/optax_bayes) | The Bayesian learning rule as Optax optimizers |
-| | [xtremax](https://github.com/jejjohnson/xtremax) | Extreme values with JAX and NumPyro |
-| **GeoModels** | [radtrax](https://github.com/jejjohnson/radtrax) | Differentiable radiative transfer, matched filters, retrievals |
-| | [plumax](https://github.com/jejjohnson/plumax) | Plume physics: masks, integrated mass enhancement, flux, emission rates |
-| | [somax](https://github.com/jejjohnson/somax) | Simple ocean models: quasi-geostrophic, shallow water |
+<h2>How I work</h2>
+<ul>
+<li><b>Write it down first.</b> Every method gets an entry in GeoKnowledge, in one house notation, before or beside its code.</li>
+<li><b>JAX all the way down.</b> Equinox modules, with <code>jit</code>, <code>vmap</code> and <code>grad</code> through the physics, and float64 where the maths needs it.</li>
+<li><b>Tested against the truth.</b> Parity with the code it replaces, autodiff against finite differences, closed-form oracles, and a bench run on a known world before a claim is made.</li>
+<li><b>Small packages, explicit seams.</b> Heavy dependencies sit behind optional extras, and everything is open source (MIT, and Apache-2.0 for gridax).</li>
+</ul>
+<p><b>Interests:</b> atmospheric retrievals · data assimilation · Gaussian processes and uncertainty quantification · neural fields · extremes · ML for dynamical systems.</p>
 
-## The method
-
-Every problem in the stack follows the same ladder.
-Step 2, a slow but trusted physics-based inversion, is the oracle that every faster learned method must match before it ships.
-
-<p align="center">
-<img src="https://raw.githubusercontent.com/jejjohnson/geostack/main/docs/images/overview/six_steps.svg" width="100%" alt="Six steps: a simple generative model; model-based inference as the trusted oracle; an emulator; emulator-based inference; amortized inference; and an outer loop that improves each step against the one before it.">
-</p>
-
-## Case studies
-
-### Methane: from radiance to emission rate
-
-Detecting and quantifying methane plumes from EMIT, Sentinel-2 and Landsat 8/9.
-A layered Beer–Lambert forward model in [radtrax](https://github.com/jejjohnson/radtrax) gives the matched-filter target and every Jacobian by autodiff.
-The pipeline then runs matched filter, plume vetting and optimal estimation through [vardax](https://github.com/jejjohnson/vardax).
-[plumax](https://github.com/jejjohnson/plumax) turns the column enhancement into an emission rate in kg/h.
-
-<details>
-<summary><b>The full methane walkthrough</b>, from scene catalog to served model</summary>
-<p align="center">
-<img src="https://raw.githubusercontent.com/jejjohnson/geostack/main/docs/images/overview/methane_walkthrough.svg" width="100%" alt="Eight steps: catalog EMIT scenes, retrieve methane, match with TCCON, grid and gap-fill with a GP, assimilate hourly with an ensemble Kalman filter and a plume model, then index, evaluate and serve.">
-</p>
+<details><summary><b>Built on</b></summary>
+<p>GeoStack stands on the shoulders of these open-source projects, and the packages above are designed to compose with them rather than replace them.</p>
+<p><b>JAX numerics</b> · <a href="https://github.com/jax-ml/jax">JAX</a> · <a href="https://github.com/patrick-kidger/equinox">Equinox</a> · <a href="https://github.com/patrick-kidger/jaxtyping">jaxtyping</a> · <a href="https://github.com/patrick-kidger/lineax">lineax</a> · <a href="https://github.com/patrick-kidger/diffrax">diffrax</a> · <a href="https://github.com/patrick-kidger/optimistix">optimistix</a> · <a href="https://github.com/pnkraemer/matfree">matfree</a> · <a href="https://github.com/ASEM000/finitediffx">finitediffx</a> · <a href="https://github.com/f0uriest/interpax">interpax</a> · <a href="https://github.com/fferflo/einx">einx</a> · <a href="https://github.com/arogozhnikov/einops">einops</a></p>
+<p><b>Probabilistic ML and training</b> · <a href="https://github.com/pyro-ppl/numpyro">NumPyro</a> · <a href="https://github.com/google-deepmind/optax">Optax</a> · <a href="https://github.com/danielward27/flowjax">FlowJAX</a> · <a href="https://github.com/blackjax-devs/blackjax">BlackJAX</a> · <a href="https://github.com/google/grain">Grain</a> · <a href="https://github.com/google/orbax">Orbax</a></p>
+<p><b>Geospatial data</b> · <a href="https://github.com/pydata/xarray">xarray</a> · <a href="https://github.com/spaceml-org/georeader">georeader</a> · <a href="https://github.com/rasterio/rasterio">rasterio</a> · <a href="https://github.com/corteva/rioxarray">rioxarray</a> · <a href="https://github.com/geopandas/geopandas">GeoPandas</a> · <a href="https://github.com/shapely/shapely">Shapely</a> · <a href="https://github.com/pyproj4/pyproj">pyproj</a> · <a href="https://github.com/xarray-contrib/xvec">xvec</a> · <a href="https://github.com/regionmask/regionmask">regionmask</a> · <a href="https://github.com/xgcm/xrft">xrft</a></p>
+<p><b>Cloud-native storage and catalogs</b> · <a href="https://github.com/developmentseed/obstore">obstore</a> · <a href="https://github.com/developmentseed/async-geotiff">async-geotiff</a> · <a href="https://github.com/zarr-developers/zarr-python">Zarr</a> · <a href="https://github.com/fsspec/filesystem_spec">fsspec</a> · <a href="https://github.com/dask/dask">Dask</a> · <a href="https://github.com/duckdb/duckdb">DuckDB</a> · <a href="https://github.com/apache/arrow">PyArrow</a> · <a href="https://github.com/stac-utils/pystac">pystac</a> · <a href="https://github.com/stac-utils/pystac-client">pystac-client</a></p>
+<p><b>Data access</b> · <a href="https://github.com/nsidc/earthaccess">earthaccess</a> · <a href="https://github.com/microsoft/planetary-computer-sdk-for-python">Planetary Computer</a> · <a href="https://github.com/google/earthengine-api">Earth Engine</a> · <a href="https://github.com/mercator-ocean/copernicus-marine-toolbox">Copernicus Marine</a> · <a href="https://github.com/ecmwf/cdsapi">CDS API</a> · <a href="https://hitran.org/hapi/">HITRAN</a></p>
 </details>
-
-### Sea surface height: from altimetry tracks to gap-free maps
-
-Mapping the ocean's mesoscale from sparse along-track altimetry.
-**[OceanBench: The Sea Surface Height Edition](https://arxiv.org/abs/2309.15599)** (NeurIPS 2023, Datasets and Benchmarks) is a benchmark and toolkit for SSH interpolation ([docs](https://jejjohnson.github.io/oceanbench), [code](https://github.com/jejjohnson/oceanbench)).
-The methods range from optimal interpolation and neural fields ([ml4ssh](https://github.com/jejjohnson/ml4ssh), [knerf](https://github.com/jejjohnson/knerf), [functa4eo](https://github.com/jejjohnson/functa4eo)) to quasi-geostrophic models in [somax](https://github.com/jejjohnson/somax) inside 4D-Var.
-
-## How it came together
-
-GeoStack is not a fresh start; it is ten years of research code, rebuilt so the pieces fit.
-
-<p align="center">
-<img src="assets/lineage.svg" width="100%" alt="Swimlane timeline 2017–2026: manipy, kernellib, rbig, ml4ssh and jbayesevt became GeoML; the 2023 ocean solvers became GeoModels and GeoNumerics; OceanBench became the benchmarks; plumax and radtrax carry the methane work.">
-</p>
-
-Older work still worth a look: [rbig](https://github.com/jejjohnson/rbig) (Rotation-Based Iterative Gaussianization and information measures), [jbayesevt](https://github.com/jejjohnson/jbayesevt) (Bayesian extreme value models), [manipy](https://github.com/jejjohnson/manipy) (semi-supervised manifold learning), [keras-fairkl](https://github.com/jejjohnson/keras-fairkl) (fair kernel learning), and my [research notebook](https://jejjohnson.github.io/research_notebook/) of notes and tutorials.
-
-## How I work
-
-- **JAX all the way down.** Equinox modules, with `jit`, `vmap` and `grad` through the physics, and float64 where the maths needs it.
-- **Tested against the truth.** Every refactor merges behind numeric gates: parity with the code it replaces, autodiff against finite differences, closed-form oracles.
-- **Small packages, explicit seams.** Heavy dependencies sit behind optional extras, and everything is MIT-licensed.
-
-**Interests:** atmospheric retrievals · data assimilation · Gaussian processes and uncertainty quantification · neural fields · extremes · ML for dynamical systems.
-
-## Built on
-
-GeoStack stands on the shoulders of these open-source projects, and the packages above are designed to compose with them rather than replace them.
-
-**JAX numerics** · [JAX](https://github.com/jax-ml/jax) ·
-[Equinox](https://github.com/patrick-kidger/equinox) ·
-[jaxtyping](https://github.com/patrick-kidger/jaxtyping) ·
-[lineax](https://github.com/patrick-kidger/lineax) ·
-[diffrax](https://github.com/patrick-kidger/diffrax) ·
-[optimistix](https://github.com/patrick-kidger/optimistix) ·
-[matfree](https://github.com/pnkraemer/matfree) ·
-[finitediffx](https://github.com/ASEM000/finitediffx) ·
-[interpax](https://github.com/f0uriest/interpax) ·
-[einx](https://github.com/fferflo/einx) ·
-[einops](https://github.com/arogozhnikov/einops)
-
-**Probabilistic ML and training** · [NumPyro](https://github.com/pyro-ppl/numpyro) ·
-[Optax](https://github.com/google-deepmind/optax) ·
-[FlowJAX](https://github.com/danielward27/flowjax) ·
-[BlackJAX](https://github.com/blackjax-devs/blackjax) ·
-[Grain](https://github.com/google/grain) ·
-[Orbax](https://github.com/google/orbax)
-
-**Geospatial data** · [xarray](https://github.com/pydata/xarray) ·
-[georeader](https://github.com/spaceml-org/georeader) (GeoTensor) ·
-[rasterio](https://github.com/rasterio/rasterio) ·
-[rioxarray](https://github.com/corteva/rioxarray) ·
-[GeoPandas](https://github.com/geopandas/geopandas) ·
-[Shapely](https://github.com/shapely/shapely) ·
-[pyproj](https://github.com/pyproj4/pyproj) ·
-[xvec](https://github.com/xarray-contrib/xvec) ·
-[regionmask](https://github.com/regionmask/regionmask) ·
-[xrft](https://github.com/xgcm/xrft)
-
-**Cloud-native storage and catalogs** · [obstore](https://github.com/developmentseed/obstore) ·
-[async-geotiff](https://github.com/developmentseed/async-geotiff) ·
-[Zarr](https://github.com/zarr-developers/zarr-python) ·
-[fsspec](https://github.com/fsspec/filesystem_spec) ·
-[Dask](https://github.com/dask/dask) ·
-[DuckDB](https://github.com/duckdb/duckdb) ·
-[PyArrow](https://github.com/apache/arrow) ·
-[pystac](https://github.com/stac-utils/pystac) ·
-[pystac-client](https://github.com/stac-utils/pystac-client)
-
-**Data access** · [earthaccess](https://github.com/nsidc/earthaccess) ·
-[Planetary Computer](https://github.com/microsoft/planetary-computer-sdk-for-python) ·
-[Earth Engine](https://github.com/google/earthengine-api) ·
-[Copernicus Marine](https://github.com/mercator-ocean/copernicus-marine-toolbox) ·
-[CDS API](https://github.com/ecmwf/cdsapi) ·
-[HITRAN](https://hitran.org/hapi/)
-
-**The scientific Python base** · [NumPy](https://github.com/numpy/numpy) ·
-[SciPy](https://github.com/scipy/scipy) ·
-[scikit-learn](https://github.com/scikit-learn/scikit-learn) ·
-[scikit-image](https://github.com/scikit-image/scikit-image) ·
-[pandas](https://github.com/pandas-dev/pandas)
-
-<sub>A special thanks to Patrick Kidger's JAX ecosystem: Equinox, lineax, diffrax, optimistix and jaxtyping are the backbone of nearly every package here.</sub>
-
-<p align="center"><sub>Figures generated with GeoStack's own figure code · Python · JAX · Equinox · NumPyro · xarray</sub></p>
+<p align="center"><sub>Figures drawn in Python, in the GeoStack figure style</sub></p>
