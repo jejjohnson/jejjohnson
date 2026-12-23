@@ -61,7 +61,7 @@ def loop():
     W, H, Y = 300, 200, 150
     xs = [30, 420, 810]
     node(f, xs[0], Y, W, H, KNOW, "GeoKnowledge", "what a method is, and why it works",
-         ["245 methods · 509 nouns · 260 symbols", "a grammar of geoscience questions in YAML", "lenses, courses and house notation"],
+         ["253 methods · 576 nouns · 260 symbols", "a grammar of geoscience questions in YAML", "lenses, courses and house notation"],
          ["methods", "notation", "courses"])
     node(f, xs[1], Y, W, H, STACK, "GeoStack", "how it is done, in JAX",
          ["two dozen libraries, four layers", "imports only point down", "pure function → Operator → pipeline"],
@@ -95,7 +95,7 @@ def loop():
     f.rect(560, ay + 18, 530, 114, (KNOW[0], "#ffffff"), rx=10, sw=1.4)
     f.text(580, ay + 46, "The Lexicon", 17, KNOW[0], 700)
     f.text(580, ay + 68, "the whole knowledge base as one searchable page:", 12.5, INK)
-    f.text(580, ay + 86, "2061 entries · 245 methods · 143 worked problems", 12.5, INK, 600)
+    f.text(580, ay + 86, "2189 entries · 253 methods · 164 worked problems", 12.5, INK, 600)
     f.text(580, ay + 104, "each method with what its name hides, its maths, its code", 12.5, MUTED)
     f.text(580, ay + 122, "and the evidence on what it costs", 12.5, MUTED)
     f.path(f"M{xs[0]+W/2},{ay-6} L{xs[0]+W/2},{Y+H+4}", KNOW[0], 1.8)
@@ -107,7 +107,7 @@ def loop():
 
 # ---------------------------------------------------------------- 2. the trip
 def trip():
-    f = S(1140, 360, "One method's trip through the four repositories. Methane flux by integrated mass enhancement has made the whole trip; the Kalman update for sea surface height is halfway.")
+    f = S(1140, 360, "One method's trip through the three repositories. Methane flux by integrated mass enhancement has made the whole trip; the Kalman update for sea surface height is halfway.")
     f.text(30, 42, "One method's trip", 22, INK, 700)
     f.text(30, 66, "solid = built · dashed = not yet", 13.5, MUTED)
     cols = [(KNOW, "1 · written down", "GeoKnowledge"), (STACK, "2 · coded", "GeoStack"),

@@ -11,7 +11,7 @@ Three open repositories hold the pieces: <b>GeoKnowledge</b> for what a method i
 
 <h2>One method's trip</h2>
 <p>The loop is real for methane. An emission-rate method starts as a knowledge-base entry, becomes a function in <a href="https://github.com/jejjohnson/plumax">plumax</a>, is scored on a simulated Permian plume of known rate, and the entry then cites that run. Sea surface height is halfway there.</p>
-<p align="center"><img src="assets/trip.svg" width="100%" alt="One method&#x27;s trip through the four repositories. Methane flux by integrated mass enhancement has made the whole trip; the Kalman update for sea surface height is halfway."></p>
+<p align="center"><img src="assets/trip.svg" width="100%" alt="One method&#x27;s trip through the three repositories. Methane flux by integrated mass enhancement has made the whole trip; the Kalman update for sea surface height is halfway."></p>
 
 <h2>The three repositories</h2>
 
@@ -27,7 +27,7 @@ Three open repositories hold the pieces: <b>GeoKnowledge</b> for what a method i
 
 <h3><a href="https://github.com/jejjohnson/geobench">GeoBench</a>: does it actually work?</h3>
 <p>Worlds with a known truth, simulated instruments, the knowledge base's plan run on what they see, and a score against the truth, so a method's claimed error becomes a measured one. The results go back to GeoKnowledge as evidence.</p>
-<p align="center"><img src="assets/geobench_grid.svg" width="100%" alt="GeoBench: eleven scenarios with a known truth (methane, ocean, extremes), each with variants that should pass or fail, run on NumPy and GeoStack backends and scored against a tolerance; the results go back to GeoKnowledge as evidence."></p>
+<p align="center"><img src="assets/geobench_grid.svg" width="100%" alt="GeoBench: thirty scenarios with a known truth (methane, ocean, extremes), each with variants that should pass or fail, run on NumPy and GeoStack backends and scored against a tolerance; the results go back to GeoKnowledge as evidence."></p>
 
 <h2>Spotlight: <a href="https://github.com/jejjohnson/geotoolz">GeoToolz</a></h2>
 <p><b>Find the data, read it, cut it to size, compute on it: one composable stack.</b> Earth-observation work is the same moves every time, and most codebases rebuild that loop per project. GeoToolz gives each move its own package (nine of them now, six on GeoArray and three on xarray) and one small seam between neighbours: a <code>GeoSlice</code> is the request every catalog answers, a <code>GeoArray</code> is the NumPy or JAX array every reader returns and every operator takes, with its CRS and transform kept through the whole pipeline, and because operators are plain <a href="https://github.com/jejjohnson/pipekit">pipekit</a> objects, <i>tile → predict → stitch</i> is one more pipeline.</p>
